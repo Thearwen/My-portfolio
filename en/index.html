@@ -6,8 +6,11 @@
   <link rel="icon" href="../assets/img/favicon.png?v=2" type="image/png" sizes="32x32" />
   <link rel="apple-touch-icon" href="../assets/img/favicon.png?v=2" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Sécurité : seules ces sources sont autorisées -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Fabien Emery — SAP Project Specialist & Business Analyst</title>
-  <meta name="description" content="Portfolio of Fabien Emery — Project Specialist, SAP EWM Business Analyst, Data & KPI, Power BI. Based in Valais (CH)." />
+  <meta name="description" content="Portfolio of Fabien Emery — Project Specialist, SAP EWM Business Analyst, Data & KPI, Power BI. Based in Sion, Valais (CH)." />
   <meta name="theme-color" content="#ffffff" />
   <link rel="canonical" href="https://fabienemery.ch/en/" />
 
@@ -27,6 +30,59 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/css/style.css" />
+  <!-- SEO: données structurées -->
+  <meta property="og:site_name" content="Fabien Emery" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="fr_CH" />
+  <meta property="og:locale:alternate" content="de_CH" />
+  <meta property="og:image:alt" content="Fabien Emery" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="author" content="Fabien Emery" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Fabien Emery",
+    "url": "https://fabienemery.ch/en/",
+    "image": "https://fabienemery.ch/assets/img/photo.jpg",
+    "jobTitle": "SAP & Data Business Analyst",
+    "description": "SAP EWM Business Analyst, Data & KPI, Power BI — MSc HEC Lausanne, based in Sion (Valais, Switzerland).",
+    "email": "mailto:fabien.emery@fabienemery.ch",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Sion",
+      "addressRegion": "Valais",
+      "addressCountry": "CH"
+    },
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Lonza"
+    },
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "Université de Lausanne — HEC"
+    },
+    "knowsLanguage": [
+      "fr",
+      "en",
+      "de",
+      "es"
+    ],
+    "knowsAbout": [
+      "SAP EWM",
+      "Business Analysis",
+      "Power BI",
+      "KPI reporting",
+      "Warehouse process optimisation",
+      "Data analysis",
+      "SQL",
+      "Python"
+    ],
+    "sameAs": [
+      "https://www.linkedin.com/in/fabien-e-452a2511a/"
+    ]
+  }
+  </script>
 </head>
 
 <body>
@@ -88,7 +144,7 @@
           <div class="hero__meta">
             <span class="meta-item">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              Chippis, Valais (CH)
+              Sion, Valais (CH)
             </span>
             <span class="meta-sep">·</span>
             <a href="mailto:fabien.emery@fabienemery.ch" class="meta-item meta-link">
@@ -738,13 +794,13 @@
                   <p class="contact-item__value">fabien.emery@fabienemery.ch</p>
                 </div>
               </a>
-              <a href="https://maps.google.com/?q=Chippis,+Switzerland" target="_blank" rel="noopener" class="contact-item">
+              <a href="https://maps.google.com/?q=Sion,+Switzerland" target="_blank" rel="noopener" class="contact-item">
                 <div class="contact-item__icon">
                   <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
                 </div>
                 <div class="contact-item__body">
                   <p class="contact-item__label">Address</p>
-                  <p class="contact-item__value">Chippis, Valais (CH)</p>
+                  <p class="contact-item__value">Sion, Valais (CH)</p>
                 </div>
               </a>
               <a href="https://www.linkedin.com/in/fabien-e-452a2511a/" target="_blank" rel="noopener" class="contact-item">
@@ -796,7 +852,7 @@
                 <textarea id="message" name="message" required rows="5" placeholder="Hello Fabien, I'd like to get in touch about…"></textarea>
                 <span class="form__error" id="messageError"></span>
               </div>
-              <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" />
+              <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off" />
               <button type="submit" class="btn btn--primary btn--full" id="submitBtn">
                 <span class="btn__text">Send message</span>
                 <span class="btn__loader" aria-hidden="true"></span>

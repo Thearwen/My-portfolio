@@ -1220,3 +1220,9 @@ a.contact-item:hover {
 @media (max-width: 600px) {
   .cert-grid { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* ── Page 404 ── */
+.nf { min-height: 100vh; display: grid; place-items: center; text-align: center; padding: 40px 20px; }
+.nf h1 { font-size: 64px; color: var(--accent); font-family: 'DM Mono', monospace; }
+.nf p { color: var(--gray-500); margin: 8px 0 24px; }
+.nf .btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
