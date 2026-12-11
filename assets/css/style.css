@@ -143,8 +143,10 @@ body {
   font-size: 14px;
   font-weight: 500;
   color: var(--gray-500);
+  white-space: nowrap;
   transition: color var(--transition), background var(--transition);
 }
+.brand__name { white-space: nowrap; }
 .nav__link:hover {
   color: var(--gray-900);
   background: var(--gray-100);
@@ -990,23 +992,14 @@ a.contact-item:hover {
 }
 
 /* ── RESPONSIVE ────────────────────────────────────────────── */
-@media (max-width: 1024px) {
-  .skills__grid { grid-template-columns: repeat(2, 1fr); }
-  .about__grid  { grid-template-columns: repeat(2, 1fr); }
-  .about__grid > :last-child { grid-column: 1 / -1; }
+/* Menu compact entre 1101 et 1200 px pour tenir sur une ligne */
+@media (min-width: 1101px) and (max-width: 1200px) {
+  .nav__link { padding: 8px 9px; font-size: 13.5px; }
+  .nav__link--cta { margin-left: 4px; padding: 9px 12px; }
 }
 
-@media (max-width: 900px) {
-  .hero__inner { grid-template-columns: 1fr; gap: 40px; }
-  .hero__photo { order: -1; flex-direction: row; align-items: flex-start; flex-wrap: wrap; justify-content: center; }
-  .photo-frame { width: 220px; }
-  .photo-frame img { height: 260px; }
-  .projects__grid { grid-template-columns: repeat(2, 1fr); }
-  .edu__grid { grid-template-columns: 1fr; }
-  .contact__grid { grid-template-columns: 1fr; }
-}
-
-@media (max-width: 720px) {
+/* Menu burger jusqu’à 1100 px (tablettes, petits portables) */
+@media (max-width: 1100px) {
   .nav__toggle { display: flex; }
   .nav__menu {
     display: none;
@@ -1026,7 +1019,25 @@ a.contact-item:hover {
   }
   .nav__menu.is-open { display: flex; }
   .nav__link--cta { margin-left: 0; }
+}
 
+@media (max-width: 1024px) {
+  .skills__grid { grid-template-columns: repeat(2, 1fr); }
+  .about__grid  { grid-template-columns: repeat(2, 1fr); }
+  .about__grid > :last-child { grid-column: 1 / -1; }
+}
+
+@media (max-width: 900px) {
+  .hero__inner { grid-template-columns: 1fr; gap: 40px; }
+  .hero__photo { order: -1; flex-direction: row; align-items: flex-start; flex-wrap: wrap; justify-content: center; }
+  .photo-frame { width: 220px; }
+  .photo-frame img { height: 260px; }
+  .projects__grid { grid-template-columns: repeat(2, 1fr); }
+  .edu__grid { grid-template-columns: 1fr; }
+  .contact__grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 720px) {
   .hero { padding: 48px 0 40px; }
   .stats-bar { flex-wrap: wrap; }
   .stat-sep { display: none; }

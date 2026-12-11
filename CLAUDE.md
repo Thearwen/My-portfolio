@@ -18,5 +18,5 @@ depuis la branche `main`, racine du dépôt. Domaine : fabienemery.ch (fichier `
 - Langue de travail avec Fabien : français.
 
 ## Vérifier avant de committer
-- `python3 -m http.server 8000` puis contrôler les 3 pages, le menu mobile (< 720 px)
+- `python3 -m http.server 8000` puis contrôler les 3 pages, le menu burger (≤ 1100 px) et le menu complet sur une ligne (> 1100 px, surtout en FR)
   et que tous les liens `docs/` pointent vers des fichiers existants.
