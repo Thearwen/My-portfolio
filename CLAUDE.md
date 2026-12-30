@@ -1,6 +1,6 @@
-# CLAUDE.md — Portfolio fabienemery.ch
+# CLAUDE.md — Business Analyst SAP EWM & Logistique
 
-Portfolio personnel de Fabien Emery (Business Analyst SAP & Data), servi par GitHub Pages
+Portfolio personnel de Fabien Emery (Business Analyst SAP EWM & Logistique), servi par GitHub Pages
 depuis la branche `main`, racine du dépôt. Domaine : fabienemery.ch (fichier `CNAME`).
 
 ## Règles
@@ -13,10 +13,11 @@ depuis la branche `main`, racine du dépôt. Domaine : fabienemery.ch (fichier `
 - Noms de fichiers PDF avec espaces : encoder les espaces en `%20` dans les `href`.
 - Formulaire de contact : Web3Forms (`https://api.web3forms.com/submit`), clé dans
   `<input name="access_key">` (publique par conception). Honeypot : `botcheck`.
-  Logique et messages traduits dans `assets/js/main.js`.
+  Logique du formulaire et textes du graphique traduits dans le dictionnaire de `assets/js/main.js`.
+- Les données du tableau de bord sont fictives.
 - Ne jamais committer de secret, mot de passe ou fichier `.env` : le dépôt est public.
 - Langue de travail avec Fabien : français.
 
 ## Vérifier avant de committer
-- `python3 -m http.server 8000` puis contrôler les 3 pages, le menu burger (≤ 1100 px) et le menu complet sur une ligne (> 1100 px, surtout en FR)
+- `python3 -m http.server 8000` puis contrôler les 3 pages, le menu burger (≤ 899 px) et le menu complet sur une ligne (≥ 900 px)
   et que tous les liens `docs/` pointent vers des fichiers existants.

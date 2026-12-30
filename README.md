@@ -95,7 +95,7 @@ Chaque `git push` sur `main` met le site à jour automatiquement (≈ 1 min).
 | Un texte                      | `index.html` **et** `en/` **et** `de/`       |
 | La couleur d'accent           | `assets/css/style.css` → `--accent`          |
 | Le CV                         | remplacer `docs/CV_FE.pdf` (même nom)        |
-| Ajouter un certificat         | PDF dans `docs/certifications/` + une carte `cert-card` dans les 3 pages |
+| Ajouter un certificat         | PDF dans `docs/certifications/` + un lien dans la liste `.cert-links` des 3 pages |
 | La photo                      | `assets/img/photo.jpg` (JPEG, < 300 Ko)      |
 
 Tester en local : `python3 -m http.server 8000` dans ce dossier, puis ouvrir http://localhost:8000
