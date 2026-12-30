@@ -31,7 +31,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="../assets/css/style.css?v=5" />
+    <link rel="stylesheet" href="../assets/css/style.css?v=6" />
     <!-- SEO: structured data -->
     <meta property="og:site_name" content="Fabien Emery" />
     <meta property="og:locale" content="en_US" />
@@ -178,12 +178,12 @@
                 Dispatch
               </button>
             </div>
-            <svg class="floor-plan" viewBox="0 0 1200 412" role="img" aria-labelledby="plan-title plan-desc" preserveAspectRatio="xMidYMid meet">
+            <svg class="floor-plan" viewBox="0 0 1200 500" role="img" aria-labelledby="plan-title plan-desc" preserveAspectRatio="xMidYMid meet">
               <title id="plan-title">
                 Warehouse floor plan
               </title>
               <desc id="plan-desc">
-                Top-down view of four connected warehouse zones.
+                Top-down view of four warehouse zones connected by a route, with sampling at goods receipt, dedicated storage, replenishment of picking, and delivery to the production buildings.
               </desc>
               <g id="plan-drawing">
               </g>
@@ -197,6 +197,7 @@
               <p>
                 I analyse IDoc errors and resolve them with second-level IT and business teams.
               </p>
+            <p class="zone-flow">On the plan: some incoming goods go through sampling before they are stored.</p>
             </section>
             <section role="tabpanel" id="panel-stockage" aria-labelledby="tab-stockage" hidden>
               <h2>
@@ -205,6 +206,7 @@
               <p>
                 I set up migration tracking processes, then coordinated testing and validation in a GMP pharmaceutical environment.
               </p>
+            <p class="zone-flow">On the plan: some materials go to dedicated storage locations, others to the production buildings.</p>
             </section>
             <section role="tabpanel" id="panel-picking" aria-labelledby="tab-picking" hidden>
               <h2>
@@ -213,6 +215,7 @@
               <p>
                 I was the teams’ SAP contact and trained key users and end users.
               </p>
+            <p class="zone-flow">On the plan: replenishment supplies the picking locations from storage.</p>
             </section>
             <section role="tabpanel" id="panel-expedition" aria-labelledby="tab-expedition" hidden>
               <h2>
@@ -725,7 +728,7 @@
         </span>
       </small>
     </footer>
-    <script src="../assets/js/main.js?v=5">
+    <script src="../assets/js/main.js?v=6">
     </script>
   </body>
 </html>

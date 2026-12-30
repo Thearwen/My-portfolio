@@ -27,6 +27,7 @@
       target:"Objectif",
       summary:"Le prestataire {name} est sous l'objectif sur la période : c'est le point à traiter en premier.",
       tableCaption:"Données fictives des flux et taux par prestataire",
+      planLabels:{sampling:"Échantillonnage",dedicated:["Stockage","spécifique"],replenishment:"Réapprovisionnement",production:"Bâtiments de production"},
       tableHead:["Jour","Entrées","Sorties","Prestataire A","Prestataire B","Prestataire C","Prestataire D"]
     },
     en: {
@@ -54,6 +55,7 @@
       target:"Target",
       summary:"Provider {name} is below target for this period and should be addressed first.",
       tableCaption:"Fictitious flow and provider rate data",
+      planLabels:{sampling:"Sampling",dedicated:["Dedicated","storage"],replenishment:"Replenishment",production:"Production buildings"},
       tableHead:["Day","Inbound","Outbound","Provider A","Provider B","Provider C","Provider D"]
     },
     de: {
@@ -81,6 +83,7 @@
       target:"Zielwert",
       summary:"Dienstleister {name} liegt in diesem Zeitraum unter dem Zielwert und sollte zuerst behandelt werden.",
       tableCaption:"Fiktive Daten zu Warenfluss und Dienstleisterquoten",
+      planLabels:{sampling:"Probenahme",dedicated:["Spezielle","Lagerplätze"],replenishment:"Nachschub",production:"Produktionsgebäude"},
       tableHead:["Tag","Eingang","Ausgang","Dienstleister A","Dienstleister B","Dienstleister C","Dienstleister D"]
     }
   };
@@ -129,21 +132,32 @@
     marker.append(svg("rect",{x:-13,y:-13,width:26,height:26}),svg("path",{d:"M-9 -7h18M-9 0h18M-9 7h18"}));
     function draw() {
       drawing.replaceChildren();
+      const planText=(attrs,value)=>{const text=svg("text",attrs);text.textContent=value;return text;};
       [["reception",60,200],["stockage",260,440],["picking",700,220],["expedition",920,220]].forEach(([name,x,width])=>drawing.append(svg("rect",{x,y:20,width,height:372,class:"zone-surface"+(name===selected?" is-selected":""),"data-zone-floor":name})));
-      drawing.append(svg("path",{d:"M60 20H1140 M60 392H1140 M60 20V71 M60 121V181 M60 231V291 M60 341V392 M1140 20V71 M1140 121V181 M1140 231V291 M1140 341V392",class:"outer-wall"}));
+      drawing.append(svg("path",{d:"M60 20H1140 M60 392H622 M658 392H1140 M60 20V71 M60 121V181 M60 231V291 M60 341V392 M1140 20V71 M1140 121V181 M1140 231V291 M1140 341V392",class:"outer-wall"}));
       for (const side of ["left","right"]) for (const cy of [96,206,316]) { const x=side==="left"?2:1144,wallX=side==="left"?60:1140; drawing.append(svg("rect",{x,y:cy-22,width:54,height:44,class:"trailer"})); for(const yy of [cy-25,cy+22])drawing.append(svg("line",{x1:wallX,y1:yy,x2:wallX,y2:yy+3,class:"jamb"})); }
       [260,700,920].forEach(x=>drawing.append(svg("line",{x1:x,y1:20,x2:x,y2:392,class:"zone-divider"})));
       const colours=["#B9C0BD","#8E9A9C","#D9C3A0"];
-      for(let r=0;r<6;r++) for(let c=0;c<2;c++) { const x=285+r*70+c*19; for(let b=0;b<10;b++){const y=75+b*26.2;drawing.append(svg("rect",{x,y,width:17,height:26.2,class:"rack-bay"}));if((r*7+b*3)%4!==0)drawing.append(svg("rect",{x:x+3,y:y+3,width:11,height:19,class:"rack-load",fill:colours[(r*5+b*2)%3]}));if(b>0)drawing.append(svg("line",{x1:x,y1:y,x2:x+17,y2:y,class:"rack-upright"}));} drawing.append(svg("line",{x1:x,y1:75,x2:x,y2:337,class:"rack-edge"}),svg("line",{x1:x+17,y1:75,x2:x+17,y2:337,class:"rack-edge"})); }
-      for(const y of [60,108,156,232,280,328]) { drawing.append(svg("line",{x1:730,y1:y,x2:890,y2:y,class:"shelf-edge"}),svg("line",{x1:730,y1:y+24,x2:890,y2:y+24,class:"shelf-edge"})); for(let b=0;b<12;b++){const x=730+b*(160/12),bw=160/12;drawing.append(svg("rect",{x,y,width:bw,height:24,class:"shelf-bin"}));if((y*7+b*3)%4!==0)drawing.append(svg("rect",{x:x+2,y:y+3,width:bw-4,height:18,class:"rack-load",fill:colours[(y*5+b*2)%3]}));} }
-      for(const [x,w,cy] of [[85,150,96],[85,150,316],[945,170,96],[945,170,316]]){const lane=svg("rect",{x,y:cy-32,width:w,height:64,class:"floor-lane","data-lane-zone":x<500?"reception":"expedition"});drawing.append(lane);for(let r=0;r<2;r++)for(let c=0;c<4;c++)if((r+c)%5!==1){const px=x+10+c*32,py=cy-25+r*28;drawing.append(svg("rect",{x:px,y:py,width:24,height:24,class:"floor-pallet"}),svg("path",{d:`M${px+4} ${py+6}h16M${px+4} ${py+12}h16M${px+4} ${py+18}h16`,class:"pallet-slats"}));}}
+      for(let r=0;r<6;r++) for(let c=0;c<2;c++) { const x=285+r*70+c*19, bays=(r===4||r===5)?5:10; for(let b=0;b<bays;b++){const y=75+b*26.2;drawing.append(svg("rect",{x,y,width:17,height:26.2,class:"rack-bay"}));if((r*7+b*3)%4!==0)drawing.append(svg("rect",{x:x+3,y:y+3,width:11,height:19,class:"rack-load",fill:colours[(r*5+b*2)%3]}));if(b>0)drawing.append(svg("line",{x1:x,y1:y,x2:x+17,y2:y,class:"rack-upright"}));} drawing.append(svg("line",{x1:x,y1:75,x2:x,y2:75+bays*26.2,class:"rack-edge"}),svg("line",{x1:x+17,y1:75,x2:x+17,y2:75+bays*26.2,class:"rack-edge"})); }
+      drawing.append(svg("rect",{x:85,y:266,width:150,height:106,class:"special-room"}),planText({x:95,y:286,class:"plan-label"},txt.planLabels.sampling),svg("rect",{x:97,y:318,width:126,height:34,class:"sample-bench"}));
+      for(let i=0;i<5;i++)drawing.append(svg("circle",{cx:110+i*25,cy:335,r:5,class:"sample"}));
+      drawing.append(svg("rect",{x:558,y:216,width:121,height:130,class:"special-room"}),planText({x:568,y:234,class:"plan-label"},txt.planLabels.dedicated[0]),planText({x:568,y:250,class:"plan-label"},txt.planLabels.dedicated[1]));
+      for(const x of [569,596,623,650]){for(let b=0;b<3;b++){const y=261+b*26.2;drawing.append(svg("rect",{x,y,width:17,height:26.2,class:"rack-bay"}),svg("rect",{x:x+3,y:y+3,width:11,height:19,class:"special-load"}));if(b>0)drawing.append(svg("line",{x1:x,y1:y,x2:x+17,y2:y,class:"rack-upright"}));}drawing.append(svg("line",{x1:x,y1:261,x2:x,y2:339.6,class:"rack-edge"}),svg("line",{x1:x+17,y1:261,x2:x+17,y2:339.6,class:"rack-edge"}));}
+      for(const y of [60,108,232,280,328]) { drawing.append(svg("line",{x1:730,y1:y,x2:890,y2:y,class:"shelf-edge"}),svg("line",{x1:730,y1:y+24,x2:890,y2:y+24,class:"shelf-edge"})); for(let b=0;b<12;b++){const x=730+b*(160/12),bw=160/12;drawing.append(svg("rect",{x,y,width:bw,height:24,class:"shelf-bin"}));if((y*7+b*3)%4!==0)drawing.append(svg("rect",{x:x+2,y:y+3,width:bw-4,height:18,class:"rack-load",fill:colours[(y*5+b*2)%3]}));} }
+      for(const [x,w,cy] of [[85,150,96],[945,170,96],[945,170,316]]){const lane=svg("rect",{x,y:cy-32,width:w,height:64,class:"floor-lane","data-lane-zone":x<500?"reception":"expedition"});drawing.append(lane);for(let r=0;r<2;r++)for(let c=0;c<4;c++)if((r+c)%5!==1){const px=x+10+c*32,py=cy-25+r*28;drawing.append(svg("rect",{x:px,y:py,width:24,height:24,class:"floor-pallet"}),svg("path",{d:`M${px+4} ${py+6}h16M${px+4} ${py+12}h16M${px+4} ${py+18}h16`,class:"pallet-slats"}));}}
+      const flows=[[[108,209],[108,262]],[[148,266],[148,213]],[[598,359],[598,349]],[[676,150],[884,150]],[[640,365],[640,424]],[[640,410],[508,410],[508,424]]];
+      function flowArrow(points){const [x2,y2]=points.at(-1),[x1,y1]=points.at(-2),angle=Math.atan2(y2-y1,x2-x1),size=8,baseX=x2-size*Math.cos(angle),baseY=y2-size*Math.sin(angle),wing=4;return svg("path",{d:`M${x2} ${y2}L${baseX-wing*Math.sin(angle)} ${baseY+wing*Math.cos(angle)}L${baseX+wing*Math.sin(angle)} ${baseY-wing*Math.cos(angle)}Z`,class:"flow-arrow"});}
+      flows.forEach(points=>{const [x1,y1]=points.at(-2),[x2,y2]=points.at(-1),length=Math.hypot(x2-x1,y2-y1),linePoints=points.map(p=>[...p]);linePoints[linePoints.length-1]=[x2-6*(x2-x1)/length,y2-6*(y2-y1)/length];const d="M"+linePoints.map(p=>p.join(" ")).join("L");drawing.append(svg("path",{d,class:"side-flow"}),flowArrow(points));});
+      drawing.append(planText({x:730,y:174,class:"plan-label"},txt.planLabels.replenishment));
+      drawing.append(planText({x:438,y:463,"text-anchor":"end",class:"plan-label production-label"},txt.planLabels.production));
+      for(const x of [452,582]){drawing.append(svg("rect",{x,y:428,width:112,height:60,class:"production-hall"}));for(let i=0;i<3;i++)drawing.append(svg("circle",{cx:x+20+i*36,cy:458,r:12,class:"vessel"}));}
       drawing.append(route,marker);
     }
     draw(); const length=route.getTotalLength();
     const stops={reception:length*.08,stockage:length*.35,picking:length*.68,expedition:length*.92};
     function locate(distance){const point=route.getPointAtLength(distance);marker.setAttribute("transform",`translate(${point.x} ${point.y})`);}
     function setZone(name,focus){if(!names.includes(name))return;selected=name;tabs.forEach(tab=>{const active=tab.dataset.zone===name;tab.setAttribute("aria-selected",String(active));tab.tabIndex=active?0:-1;if(active&&focus)tab.focus();});panels.forEach(panel=>panel.hidden=panel.id!=="panel-"+name);drawing.querySelectorAll("[data-zone-floor]").forEach(el=>el.classList.toggle("is-selected",el.dataset.zoneFloor===name));drawing.querySelectorAll(".floor-lane").forEach(lane=>lane.classList.toggle("lane-visible",lane.dataset.laneZone===name));locate(stops[name]);setViewBox();}
-    function setViewBox(){const mobile=mobileLayout.matches,start=mobile?({reception:0,stockage:260,picking:590,expedition:760}[selected]):0;plan.setAttribute("viewBox",`${start} 0 ${mobile?440:1200} 412`);}
+    function setViewBox(){const mobile=mobileLayout.matches,start=mobile?({reception:0,stockage:260,picking:590,expedition:760}[selected]):0;plan.classList.toggle("hide-production-label",mobile&&selected==="reception");plan.setAttribute("viewBox",`${start} 0 ${mobile?440:1200} 500`);}
     tabs.forEach((tab,index)=>{tab.addEventListener("click",()=>setZone(tab.dataset.zone,false));tab.addEventListener("keydown",event=>{let next=index;if(event.key==="ArrowRight"||event.key==="ArrowDown")next=(index+1)%tabs.length;else if(event.key==="ArrowLeft"||event.key==="ArrowUp")next=(index-1+tabs.length)%tabs.length;else if(event.key==="Home")next=0;else if(event.key==="End")next=tabs.length-1;else return;event.preventDefault();setZone(tabs[next].dataset.zone,true);});});
     window.addEventListener("resize",setViewBox);setZone("reception",false);
   }

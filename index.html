@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=5" />
+  <link rel="stylesheet" href="assets/css/style.css?v=6" />
   <!-- SEO: données structurées -->
   <meta property="og:site_name" content="Fabien Emery" />
   <meta property="og:locale" content="fr_CH" />
@@ -181,12 +181,12 @@
               Expédition
             </button>
           </div>
-          <svg class="floor-plan" viewbox="0 0 1200 412" role="img" aria-labelledby="plan-title plan-desc" preserveaspectratio="xMidYMid meet">
+          <svg class="floor-plan" viewbox="0 0 1200 500" role="img" aria-labelledby="plan-title plan-desc" preserveaspectratio="xMidYMid meet">
             <title id="plan-title">
               Plan d'entrepôt
             </title>
             <desc id="plan-desc">
-              Vue de dessus de quatre zones reliées par un itinéraire.
+              Vue de dessus de quatre zones reliées par un itinéraire, avec l'échantillonnage à la réception, un stockage spécifique, le réapprovisionnement du picking et la livraison aux bâtiments de production.
             </desc>
             <g id="plan-drawing">
             </g>
@@ -200,6 +200,7 @@
             <p>
               J'analyse les erreurs IDoc et je les résous avec l'IT de deuxième niveau et les équipes métier.
             </p>
+            <p class="zone-flow">Sur le plan : une partie de la marchandise reçue passe par l'échantillonnage avant d'être stockée.</p>
           </section>
           <section role="tabpanel" id="panel-stockage" aria-labelledby="tab-stockage" hidden>
             <h2>
@@ -208,6 +209,7 @@
             <p>
               J'ai mis en place les processus de suivi de la migration, puis coordonné les tests et la validation en environnement pharmaceutique GMP.
             </p>
+            <p class="zone-flow">Sur le plan : certains matériaux vont dans des emplacements spécifiques, d'autres partent vers les bâtiments de production.</p>
           </section>
           <section role="tabpanel" id="panel-picking" aria-labelledby="tab-picking" hidden>
             <h2>
@@ -216,6 +218,7 @@
             <p>
               J'ai été le point de contact SAP des équipes, et j'ai formé key users et utilisateurs finaux.
             </p>
+            <p class="zone-flow">Sur le plan : le réapprovisionnement alimente les emplacements de picking depuis le stockage.</p>
           </section>
           <section role="tabpanel" id="panel-expedition" aria-labelledby="tab-expedition" hidden>
             <h2>
@@ -730,7 +733,7 @@
       </span>
     </small>
   </footer>
-  <script src="assets/js/main.js?v=5">
+  <script src="assets/js/main.js?v=6">
   </script>
 </body>
 </html>
