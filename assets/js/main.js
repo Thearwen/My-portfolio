@@ -1,5 +1,40 @@
 (function () {
   "use strict";
+  window.trackEvent = function (name, title) {
+    try {
+      if (window.goatcounter && typeof window.goatcounter.count === "function") {
+        window.goatcounter.count({ path: name, title: title, event: true });
+      }
+    } catch (error) {}
+  };
+  function trackLink(event) {
+    if (event.type === "auxclick" && event.button !== 1) return;
+    const target = event.target;
+    if (!target || typeof target.closest !== "function") return;
+    const link = target.closest("a[href]");
+    if (!link) return;
+    const href = link.getAttribute("href") || "";
+    const lang = (document.documentElement.lang || "fr").slice(0, 2);
+    let name, title;
+    if (href.endsWith("docs/CV_FE.pdf")) { name = "cv-telecharge-" + lang; title = "Téléchargement du CV"; }
+    else if (href.includes("docs/certifications/")) {
+      const file = href.split("/").pop().split(/[?#]/)[0];
+      let decoded = file;
+      try { decoded = decodeURIComponent(file); } catch (error) {}
+      const slug = decoded.replace(/\.pdf$/i, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      name = "certification-" + slug; title = "Téléchargement d’une certification";
+    } else if (href.includes("linkedin.com")) { name = "linkedin-" + lang; title = "Profil LinkedIn"; }
+    else if (href.includes("drive.google.com")) { name = "drive-certifications-" + lang; title = "Certifications sur Google Drive"; }
+    else if (href.startsWith("mailto:")) { name = "email-" + lang; title = "Contact par email"; }
+    else if (link.hasAttribute("data-contact-subject")) { name = "demande-certificats-" + lang; title = "Demande de certificats"; }
+    if (name) window.trackEvent(name, title);
+  }
+  document.addEventListener("click", trackLink);
+  document.addEventListener("auxclick", trackLink);
+})();
+
+(function () {
+  "use strict";
   const lang = (document.documentElement.lang || "fr").slice(0, 2);
   const TEXT = {
     fr: {
@@ -182,5 +217,5 @@
   function validate(field){const value=field.value.trim();if(field.required&&!value)return txt.required;if(field.id==="email"&&value&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value))return txt.email;if(field.id==="message"&&value&&value.length<20)return txt.short;return "";}
   function setError(field,message){const node=document.getElementById(field.id+"Error");field.classList.toggle("is-invalid",!!message);if(message)field.setAttribute("aria-invalid","true");else field.removeAttribute("aria-invalid");if(node)node.textContent=message;}
   const fields=()=>form.querySelectorAll("input:not([type=hidden]):not([name=botcheck]), textarea, select");fields().forEach(field=>{field.addEventListener("blur",()=>setError(field,validate(field)));field.addEventListener("input",()=>{if(field.classList.contains("is-invalid"))setError(field,validate(field));});});
-  form.addEventListener("submit",async event=>{event.preventDefault();const honey=form.querySelector('[name="botcheck"]');if(honey&&honey.checked)return;let valid=true,first=null;fields().forEach(field=>{const error=validate(field);setError(field,error);if(error){valid=false;if(!first)first=field;}});if(!valid){first.focus();return;}if(!hasKey){window.location.href=mailto();return;}submit.classList.add("loading");submit.disabled=true;status.className="form-status";try{const data=Object.fromEntries(new FormData(form));delete data.botcheck;data.subject=txt.mailSubject+(data.subject||"")+" — "+(data.name||"");data.from_name="Portfolio fabienemery.ch";data.page_language=lang.toUpperCase();const response=await fetch(form.action,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)});const json=await response.json();if(response.ok&&json.success){status.textContent=txt.ok;status.className="form-status success";form.reset();}else throw new Error(json.message||"Server error");}catch(error){showError();}finally{submit.classList.remove("loading");submit.disabled=false;}});
+  form.addEventListener("submit",async event=>{event.preventDefault();const honey=form.querySelector('[name="botcheck"]');if(honey&&honey.checked)return;let valid=true,first=null;fields().forEach(field=>{const error=validate(field);setError(field,error);if(error){valid=false;if(!first)first=field;}});if(!valid){first.focus();return;}if(!hasKey){window.location.href=mailto();return;}submit.classList.add("loading");submit.disabled=true;status.className="form-status";try{const data=Object.fromEntries(new FormData(form));delete data.botcheck;data.subject=txt.mailSubject+(data.subject||"")+" — "+(data.name||"");data.from_name="Portfolio fabienemery.ch";data.page_language=lang.toUpperCase();const response=await fetch(form.action,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)});const json=await response.json();if(response.ok&&json.success){status.textContent=txt.ok;status.className="form-status success";window.trackEvent("formulaire-envoye-"+lang,"Formulaire envoyé");form.reset();}else throw new Error(json.message||"Server error");}catch(error){showError();}finally{submit.classList.remove("loading");submit.disabled=false;}});
 })();
